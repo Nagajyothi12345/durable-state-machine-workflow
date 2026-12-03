@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "durable-state-machine-workflow"
+version = "0.1.0"
+description = "A durable human-approval workflow example using Temporal Python."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["temporalio>=1.10,<2"]
+
+[project.scripts]
+refund-worker = "durable_workflow.worker:main"
+refund-start = "durable_workflow.cli:start_case"
+refund-review = "durable_workflow.cli:review_case"
+refund-status = "durable_workflow.cli:show_case"
+
+[tool.setuptools.packages.find]
+where = ["src"]
